@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATPV-e</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&family=Roboto:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Roboto Condensed', sans-serif;
+            background-color: #525659;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Medidas A4 Aproximadas */
+        .page {
+            width: 210mm;
+            height: 297mm;
+            background-color: white;
+            padding: 10mm;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            position: relative;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .header-gov {
+            background-color: #333;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 15px;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 0;
+            border-top: 1px solid #ccc;
+            height: calc(100% - 60px);
+            /* Ajuste para caber no A4 */
+        }
+
+        .quadrant {
+            padding: 12px;
+            /* Reduzi levemente o padding interno */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .border-r {
+            border-right: 1px dotted #999;
+        }
+
+        .border-b {
+            border-bottom: 1px dotted #999;
+        }
+
+        .field-label {
+            font-size: 8px;
+            color: #444;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 1px;
+        }
+
+        .field-value {
+            font-size: 13px;
+            /* Reduzi levemente o tamanho da fonte */
+            font-weight: 700;
+            color: #000;
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: 'Roboto', sans-serif;
+            margin-bottom: 6px;
+        }
+        .field-value-2 {
+            font-size: 8px;
+            /* Reduzi levemente o tamanho da fonte */
+            font-weight: 700;
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: 'Arial';
+            margin-bottom: 6px;
+        }
+        .field-value-3 {
+            font-size: 10px;
+            /* Reduzi levemente o tamanho da fonte */
+            font-weight: 700;
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: 'Arial';
+            margin-bottom: 6px;
+        }
+
+        .field-value:focus {
+            background-color: #f0f7ff;
+        }
+
+        .section-title {
+            font-size: 11px;
+            font-weight: 800;
+            border-bottom: 2px solid #000;
+            margin-bottom: 8px;
+            padding-bottom: 2px;
+            text-transform: uppercase;
+        }
+
+        .qr-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .qr-box {
+            width: 130px;
+            height: 130px;
+        }
+
+        .qr-text-side {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-size: 7px;
+            color: #666;
+            white-space: nowrap;
+        }
+
+        .signature-area {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 8px;
+            padding-top: 20px;
+            position: relative;
+        }
+
+        .signature-image-wrapper {
+            position: absolute;
+            top: -27px;
+            /* controla altura sobre a linha */
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .signature-image {
+            max-width: 280px;
+            /* largura da assinatura */
+            height: auto;
+            opacity: 1;
+        }
+
+
+        .box-outline {
+            border: 1px solid #000;
+            border-radius: 8px;
+            height: 100%;
+            padding: 10px;
+        }
+
+        /* No Print Styles */
+        .controls {
+            position: fixed;
+            left: 20px;
+            top: 20px;
+            width: 250px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            z-index: 100;
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 0;
+            }
+
+            .controls {
+                display: none;
+            }
+
+            body {
+                background: none;
+                padding: 0;
+                margin: 0;
+                display: block;
+            }
+
+            .page {
+                box-shadow: none;
+                margin: 0;
+                width: 210mm;
+                height: 297mm;
+                padding: 10mm;
+                page-break-after: avoid;
+            }
+
+            input,
+            textarea {
+                background: transparent !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="controls shadow-xl border border-gray-300 space-y-4">
+        <h2 class="font-bold text-lg border-b pb-2">Editor ATPV-e</h2>
+
+        <div>
+            <label class="text-xs font-bold">Conteúdo do QR Code</label>
+            <textarea id="qr-data" class="w-full p-2 border text-xs h-20 mt-1"
+                oninput="generateQR()">https://portalservicos.senatran.serpro.gov.br/</textarea>
+        </div>
+
+        <button onclick="saveData()"
+            class="w-full bg-blue-600 text-white py-2 rounded text-sm font-bold hover:bg-blue-700">💾 Salvar Arquivo
+            (.json)</button>
+
+        <div class="relative">
+            <input type="file" id="loadFile" class="hidden" accept=".json" onchange="loadData(event)">
+            <button onclick="document.getElementById('loadFile').click()"
+                class="w-full bg-orange-500 text-white py-2 rounded text-sm font-bold hover:bg-orange-600">📂 Abrir
+                Arquivo</button>
+        </div>
+
+        <button onclick="window.print()"
+            class="w-full bg-green-600 text-white py-2 rounded text-sm font-bold hover:bg-green-700">🖨️ Gerar PDF /
+            Imprimir</button>
+
+        <p class="text-[10px] text-gray-400 text-center italic">Versão do layout: 2.1 (Simulação de Estudo)</p>
+    </div>
+
+    <div class="page" id="atpve-page">
+        <!-- HEADER GOV.BR -->
+        <div class="header-gov mb-2">
+            <div class="flex items-center gap-2">
+                <div class="bg-white p-1 rounded-sm">
+                    <img src="images/LOGO1.PNG" width="30" alt="govbr">
+                </div>
+                <div class="text-[9px] leading-tight">
+                    <p class="font-bold">REPÚBLICA FEDERATIVA DO BRASIL</p>
+                    <p>MINISTÉRIO DOS TRANSPORTES</p>
+                    <p>SECRETARIA NACIONAL DE TRÂNSITO - SENATRAN</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <span class="text-lg font-bold">gov.br</span>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <!-- QUADRANTE 1: VEÍCULO E QR CODE -->
+            <div class="quadrant border-r border-b">
+                <p class="text-[8px] font-bold">DETRAN - <input class="w-10 border-none outline-none font-bold"
+                        data-key="detran_uf" value="SP"></p>
+                <h3 class="section-title">AUTORIZAÇÃO PARA TRANSFERÊNCIA DE PROPRIEDADE DE VEÍCULO - DIGITAL</h3>
+
+                <div class="grid grid-cols-2 gap-x-4">
+                    <div class="col-span-1">
+                        <label class="field-label">CÓDIGO RENAVAM</label>
+                        <input class="field-value" data-key="renavam" value="01115780180">
+
+                        <label class="field-label">PLACAS</label>
+                        <input class="field-value uppercase" data-key="placa" value="HEJ3C55">
+
+                        <div class="flex gap-4">
+                            <div>
+                                <label class="field-label">ANO FABRICAÇÃO</label>
+                                <input class="field-value" data-key="ano_fab" value="2006">
+                            </div>
+                            <div>
+                                <label class="field-label">ANO MODELO</label>
+                                <input class="field-value" data-key="ano_mod" value="2007">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-1 qr-container">
+                        <div id="qrcode" class="qr-box"></div>
+                        <div class="qr-text-side">Valide este QR Code com o app VIO</div>
+                    </div>
+                </div>
+
+                <div class="mt-1">
+                    <label class="field-label">MARCA / MODELO / VERSÃO</label>
+                    <input class="field-value uppercase" data-key="modelo" value="GM/CELTA 4P LIFE">
+
+                    <label class="field-label">CAT</label>
+                    <input class="field-value" data-key="cat" value="***">
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="field-label">COR PREDOMINANTE</label>
+                            <input class="field-value uppercase" data-key="cor" value="Prata">
+                        </div>
+                        <div>
+                            <label class="field-label">CHASSI</label>
+                            <input class="field-value uppercase" data-key="chassi" value="9BWAG4124HT545500">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="field-label">NÚMERO CRV</label>
+                            <input class="field-value" data-key="n_crv" value="223485878954">
+                        </div>
+                        <div>
+                            <label class="field-label">CÓDIGO DE SEGURANÇA CRV</label>
+                            <input class="field-value" data-key="cod_seg" value="15008839848">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="field-label">NÚMERO ATPVe</label>
+                            <input class="field-value" data-key="n_atpve" value="251351419780180">
+                        </div>
+                        <div>
+                            <label class="field-label">DATA EMISSÃO DO CRV</label>
+                            <input class="field-value" data-key="dt_emissao" value="02/02/2025">
+                        </div>
+                    </div>
+
+                    <label class="field-label">HODÔMETRO</label>
+                    <input class="field-value" data-key="hodometro" value="89435">
+                </div>
+            </div>
+
+            <!-- QUADRANTE 2: VENDEDOR -->
+            <div class="quadrant border-b">
+                <h3 class="section-title">IDENTIFICAÇÃO DO VENDEDOR</h3>
+
+                <label class="field-label">NOME</label>
+                <input class="field-value uppercase" data-key="vend_nome" value="Palacio dos leiloes">
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="field-label">CPF / CNPJ</label>
+                        <input class="field-value" data-key="vend_doc" value=" 41.501.847/0001/37">
+                    </div>
+                    <div>
+                        <label class="field-label">E-MAIL</label>
+                        <input class="field-value lowercase" data-key="vend_email"
+                            value="">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-4 gap-4">
+                    <div class="col-span-3">
+                        <label class="field-label">MUNICÍPIO DE DOMICÍLIO OU RESIDÊNCIA</label>
+                        <input class="field-value uppercase" data-key="vend_mun" value="Juatuba">
+                    </div>
+                    <div class="col-span-1">
+                        <label class="field-label">UF</label>
+                        <input class="field-value uppercase" data-key="vend_uf" value="MG">
+                    </div>
+                </div>
+
+                <div class="bg-gray-100 p-2 mt-4 flex items-center gap-2">
+                    <span class="text-xs font-bold">Valor declarado na venda: R$</span>
+                    <input class="field-value !mb-0 w-32" data-key="valor_venda" value="8.900,00">
+                </div>
+                <p class="text-[8px] mt-2 italic text-gray-600">Autorizo o órgão ou entidade executivo de trânsito dos
+                    Estados ou do Distrito Federal, transferir o registro deste veículo para o comprador acima
+                    identificado.</p>
+
+                <div class="mt-8">
+                    <div class="flex gap-1">
+                        <label class="field-label">LOCAL:</label>
+                        <input class="field-value-2 border-b !border-black w-full" data-key="venda_local" value="JUATUBA">
+                    </div>
+                    <div class="flex gap-2 mt-1">
+                        <label class="field-label">DATA DECLARADA DA VENDA:</label>
+                        <input class="field-value-3 border-b !border-black w-full" data-key="venda_data" value="05/03/2026">
+                    </div>
+                </div>
+
+                <div class="signature-area mt-12 relative text-center">
+
+                    <div class="signature-image-wrapper">
+                        <img src="images/assinatura.png" class="signature-image">
+                    </div>
+
+                    ASSINATURA DO PROPRIETÁRIO (VENDEDOR)<br>
+                    <span class="text-[6px]">
+                        As assinaturas deverão ser autenticadas conforme resolução específica do Contran.
+                    </span>
+                </div>
+            </div>
+
+            <!-- QUADRANTE 3: COMPRADOR -->
+            <div class="quadrant border-r h-full flex flex-col">
+                <h3 class="section-title">IDENTIFICAÇÃO DO COMPRADOR</h3>
+
+                <label class="field-label">NOME</label>
+                <input class="field-value uppercase" data-key="comp_nome" value="xxx">
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="field-label">CPF / CNPJ</label>
+                        <input class="field-value" data-key="comp_doc" value="xxx.xxx.xxx-xx">
+                    </div>
+                    <div>
+                        <label class="field-label">E-MAIL</label>
+                        <input class="field-value lowercase" data-key="comp_email" value="xxxxx@hotmail.com">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-4 gap-4">
+                    <div class="col-span-3">
+                        <label class="field-label">MUNICÍPIO DE DOMICÍLIO OU RESIDÊNCIA</label>
+                        <input class="field-value uppercase" data-key="comp_mun" value="xxxx">
+                    </div>
+                    <div class="col-span-1">
+                        <label class="field-label">UF</label>
+                        <input class="field-value uppercase" data-key="comp_uf" value="xx">
+                    </div>
+                </div>
+
+                <label class="field-label">ENDEREÇO DE DOMICÍLIO OU RESIDÊNCIA</label>
+                <textarea class="field-value uppercase h-10 resize-none" data-key="comp_end">xxx;xxxxxx</textarea>
+
+
+
+                <div class="box-outline mt-4 flex-grow" style="max-height: 120px;">
+                    <p class="text-[9px] font-bold mb-1 uppercase">Mensagens SENATRAN</p>
+                    <textarea class="w-full h-full border-none outline-none text-[10px] resize-none bg-transparent"
+                        data-key="mensagens_senatran"></textarea>
+                </div>
+            </div>
+
+            <!-- QUADRANTE 4: AUTENTICAÇÃO -->
+            <div class="quadrant h-full flex flex-col">
+                <div class="box-outline w-full flex-grow flex flex-col items-center">
+                    <p class="text-[10px] font-bold uppercase mb-4"></p>
+                </div>
+
+                <div class="text-right mt-4">
+                    <p class="text-[10px]">Versão do layout: <input
+                            class="w-10 border-none outline-none font-bold text-right" data-key="v_layout" value="2.1">
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function generateQR() {
+            const data = document.getElementById('qr-data').value;
+            const container = document.getElementById('qrcode');
+            container.innerHTML = "";
+            new QRCode(container, {
+                text: data,
+                width: 130,
+                height: 130,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+
+        function saveData() {
+            const data = {};
+            document.querySelectorAll('[data-key]').forEach(el => {
+                data[el.getAttribute('data-key')] = el.value;
+            });
+            data['_qr'] = document.getElementById('qr-data').value;
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `atpve_${data.placa || 'documento'}.json`;
+            a.click();
+        }
+
+        function loadData(event) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const data = JSON.parse(e.target.result);
+                document.querySelectorAll('[data-key]').forEach(el => {
+                    const k = el.getAttribute('data-key');
+                    if (data[k]) el.value = data[k];
+                });
+                if (data['_qr']) {
+                    document.getElementById('qr-data').value = data['_qr'];
+                    generateQR();
+                }
+            };
+            reader.readAsText(event.target.files[0]);
+        }
+
+        window.onload = () => {
+            generateQR();
+            document.querySelectorAll('input, textarea').forEach(el => {
+                el.addEventListener('focus', function () { this.select(); });
+            });
+        };
+    </script>
+</body>
+
+</html>

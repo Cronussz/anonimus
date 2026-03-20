@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Contrato - Palácio dos Leilões</title>
+
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: "Times New Roman", Times, serif;
+      background: #e9e9e9;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* Container do contrato */
+    #contrato {
+      width: 210mm;
+      /* largura A4 */
+      margin: 0 auto;
+    }
+
+    /* Estrutura A4 ajustada para duas páginas */
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 15mm;
+      margin: 0 auto 10mm auto;
+      box-sizing: border-box;
+      border: 1px solid #000;
+      /* Borda da página */
+      background: #fff;
+      /* Fundo branco */
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* Marca d’água */
+    .watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 420px;
+      height: 420px;
+      opacity: 0.09;
+      z-index: 0;
+    }
+
+    .page>*:not(.watermark) {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Cabeçalho */
+    .header {
+      text-align: center;
+      margin: 0;
+    }
+
+    .logo {
+      width: 150px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Títulos */
+    h2 {
+      text-align: center;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 15px;
+      margin-top: 15px;
+      margin-bottom: 5px;
+    }
+
+    /* Texto contrato */
+    p,
+    h4 {
+      font-size: 12.5px;
+      text-align: justify;
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+
+    /* Labels transparentes */
+    label {
+      background: transparent;
+      display: block;
+      margin-top: 5px;
+    }
+
+    /* Inputs */
+    input {
+      border: none;
+      border-bottom: 1px solid #000;
+      width: 100%;
+      margin-bottom: 4px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12.5px;
+      padding: 2px 0;
+      background: transparent;
+      /* deixa o fundo transparente */
+    }
+
+    #nome,
+    #cpf {
+      background: transparent !important;
+    }
+
+    /* Pagamento clicável */
+    .opcao {
+      cursor: pointer;
+      user-select: none;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    .opcao::after {
+      content: "( )";
+      margin-left: 2px;
+    }
+
+    .opcao.selecionado::after {
+      content: "(X)";
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="contrato">
+
+    <!-- PAGINA 1 -->
+    <div class="page">
+      <img src="images/FUNDOMG.png" class="watermark">
+      <div class="header">
+        <img src="images/LOGO.png" class="logo">
+        <h2>PALÁCIO DOS LEILÕES</h2>
+      </div>
+
+      <h2>TERMOS E CONDIÇÕES PARA DISPOSIÇÃO DE BENS</h2>
+
+      <p>
+        O presente contrato particular de prestação de serviços estabelece o compromisso entre ambas as partes, nos
+        termos das cláusulas nele contidas.
+        Na qualidade de aderente, faculto (a), em comum acordo, a eleição do foro do Juízo Arbitral, por meio dos
+        Auxiliares da Justiça – Câmara de Mediação, Conciliação e Arbitragem do Brasil ou do Tribunal Arbitral
+        Metropolitano de São Paulo, para solucionar eventuais conflitos que venham a ocorrer futuramente em relação ao
+        presente contrato de venda de moto.
+      </p>
+
+      <p><strong>CONTRATO VÁLIDO A PARTIR DE:</strong> <span id="dataAtual"></span></p>
+
+      <p><strong>EMPRESA:</strong> PALÁCIO DOS LEILÕES</p>
+      <p><strong>CNPJ:</strong> 41.501.847/0001/37</p>
+
+      <hr>
+
+      <h3>Cliente Comprador do Veículo</h3>
+
+      <label for="nome">Nome:</label>
+      <input id="nome" type="text" maxlength="40">
+
+      <label for="cpf">CPF:</label>
+      <input id="cpf" type="text" maxlength="14">
+
+      <label for="dataNasc">Data de Nascimento:</label>
+      <input id="dataNasc" type="text" maxlength="10">
+
+      <label for="endereco">Endereço:</label>
+      <input id="endereco" type="text">
+
+      <label for="veiculo">Veículo:</label>
+      <input id="veiculo" type="text">
+
+      <label for="valor">Valor:</label>
+      <input id="valor" type="text">
+
+      <hr>
+      <p>
+      <h4>As partes acima identificadas têm entre si, justas e acertadas, o presente contrato de prestação de serviços,
+        que se regerá pelas cláusulas e condições de preço, forma e prazo de pagamento descritos no decorrer deste
+        instrumento.</h4>
+      </p>
+
+      <p><strong>Cláusula 1º</strong> O objeto do presente contrato é a prestação de serviços de auxílio e intermediação
+        no pedido de aprovação e obtenção de crédito e financiamento junto a instituições financeiras (bancos,
+        financeiras, casas de crédito e leilões), bem como a verificação, nos sistemas de proteção ao crédito, do perfil
+        (score) do contratante, além da utilização e reunião da documentação necessária.</p>
+      <p><strong>Cláusula 2º</strong> A CONTRATADA não é instituição financeira, deixando claro que seus serviços
+        consistem em vendas e liberações, bem como assessoria e consultoria para aprovação e obtenção de crédito junto a
+        instituições financeiras públicas e privadas, buscando o percentual de juros e o valor de parcela que melhor
+        atendam ao CONTRATANTE.</p>
+      <p><strong>Cláusula 3º</strong> A CONTRATADA não se responsabiliza pelo valor a ser liberado pela instituição
+        financeira, tampouco pelo êxito da operação, pelas taxas e juros cobrados ou pelo valor das parcelas aprovadas.
+        A quantia de cada operação está vinculada ao perfil de crédito do cliente, estando o CONTRATANTE plenamente
+        ciente dessa condição.</p>
+      <p><strong>Cláusula 4º</strong> A CONTRATADA se responsabilizará pelo bom estado e perfeito funcionamento do
+        veículo pelo prazo de 365 (trezentos e sessenta e cinco) dias, contados a partir da assinatura deste instrumento
+        por ambas as partes.</p>
+    </div>
+
+    <!-- PAGINA 2 -->
+    <div class="page">
+      <img src="images/FUNDOMG.png" class="watermark">
+
+      <p><strong>Cláusula 5º</strong></p>
+
+      <label for="valorPago">Valor pago:</label>
+      <input id="valorPago" type="text">
+
+      <label for="entrada">Valor da entrada:</label>
+      <input id="entrada" type="text">
+
+      <label for="parcelamento">Parcelamento:</label>
+      <input id="parcelamento" type="text">
+
+      <p>
+        Pagamento:
+        <span class="opcao" onclick="selecionarPagamento(this)">À vista</span> &nbsp;&nbsp;
+        <span class="opcao" onclick="selecionarPagamento(this)">Parcelado</span>
+      </p>
+
+      <hr>
+
+      <p><strong>Cláusula 6º</strong> Na data da assinatura deste contrato, o(a) COMPRADOR(a) recebe a posse do veículo
+        e a respectiva documentação devidamente preenchida e com reconhecimento de firma, comprometendo-se a realizar a
+        transferência junto ao DETRAN, assumindo todas as despesas decorrentes deste ato.</p>
+      <p><strong>Cláusula 7º</strong> O presente contrato passa a vigorar a partir do pagamento da entrada, obrigando as
+        partes, bem como seus herdeiros e sucessores, ao fiel cumprimento de suas disposições.</p>
+      <p><strong>Cláusula 8º</strong> Para dirimir quaisquer controvérsias oriundas deste contrato, as partes elegem o
+        foro da Comarca de (informar), com renúncia a qualquer outro, por mais privilegiado que seja.
+        Por estarem assim justas e contratadas, firmam o presente instrumento em duas vias de igual teor e forma.</p>
+      <p><strong>Cláusula 9º</strong> Em caso de desistência da contratação do serviço prestado, será aplicada uma multa
+        equivalente à média de 25% a 35% do valor do arremate.
+        Caso o cliente opte por encerrar o procedimento, deverá arcar com o valor da quebra contratual. A recusa em
+        efetuar o pagamento da multa implicará o protesto do nome do CONTRATANTE junto ao SPC (Serviço de Proteção ao
+        Crédito) e à Serasa.</p>
+      <p><strong>Cláusula 10º</strong> Os veículos leiloados poderão ser classificados com direito à documentação. Para
+        evitar qualquer contratempo, é necessário que a documentação do veículo esteja em dia, nos termos do Art. 328.
+        O veículo deve estar com licenciamento, emplacamento e transferência realizados em nome do comprador, estando o
+        valor das despesas correspondente a R$ 891,18.</p>
+
+      <br><br>
+
+      <p>Data: <span id="dataRodape"></span></p>
+
+      <br><br>
+
+      <!-- Seção de assinatura ajustada -->
+      <div style="text-align:center; margin-top:20px;">
+
+        <!-- Linha superior -->
+        <div style="margin-bottom:10px;">
+          <strong> ________________________________________________________</strong>
+        </div>
+
+        <!-- Selo centralizado -->
+        <div style="margin-bottom:10px;">
+          <img src="images/SELO.png" style="width:100px;">
+        </div>
+
+        <BR><BR>
+        <!-- Texto assinatura -->
+        <div style="font-weight:bold; margin-bottom:10px;">
+          ASSINATURA DO DIRETOR FINANCEIRO
+        </div>
+
+        <!-- Imagem da assinatura -->
+        <div>
+          <img src="images/ASSINATURA.png" style="width:480px;">
+        </div>
+
+      </div>
+
+      <br>
+
+      <p>
+        EMPRESA CONTRATADA: PALÁCIO DOS LEILÕES<br>
+        CNPJ: 41.501.847/0001-37<br>
+        Endereço: BR-262, KM 375 - Boa Vista da Serra, Juatuba - MG, 35675-000
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    // Data automática
+    const hoje = new Date().toLocaleDateString('pt-BR');
+    document.getElementById("dataAtual").innerText = hoje;
+    document.getElementById("dataRodape").innerText = hoje;
+
+    // Seleção pagamento
+    function selecionarPagamento(elemento) {
+      document.querySelectorAll('.opcao').forEach(op => op.classList.remove('selecionado'));
+      elemento.classList.add('selecionado');
+    }
+
+    // Máscara CPF
+    document.getElementById('cpf').addEventListener('input', function (e) {
+      let v = e.target.value.replace(/\D/g, '');
+      if (v.length > 11) v = v.slice(0, 11);
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+      e.target.value = v;
+    });
+
+    // Máscara Data
+    document.getElementById('dataNasc').addEventListener('input', function (e) {
+      let v = e.target.value.replace(/\D/g, '');
+      if (v.length > 8) v = v.slice(0, 8);
+      v = v.replace(/(\d{2})(\d)/, '$1/$2');
+      v = v.replace(/(\d{2})(\d)/, '$1/$2');
+      e.target.value = v;
+    });
+
+    // Formatação de valores em Real
+    function formatarMoeda(input) {
+      let valor = input.value.replace(/\D/g, '');
+      valor = (valor / 100).toFixed(2) + '';
+      valor = valor.replace('.', ',');
+      valor = valor.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      input.value = 'R$ ' + valor;
+    }
+
+    document.getElementById('valor').addEventListener('input', function (e) { formatarMoeda(e.target); });
+    document.getElementById('valorPago').addEventListener('input', function (e) { formatarMoeda(e.target); });
+    document.getElementById('entrada').addEventListener('input', function (e) { formatarMoeda(e.target); });
+    //document.getElementById('parcelamento').addEventListener('input', function (e) { formatarMoeda(e.target); });
+  </script>
+
+</body>
+
+</html>
